@@ -26,10 +26,11 @@ export default function Hero() {
 
   useEffect(() => {
     if (!isWebGLAvailable() || !mountRef.current || !canvasRef.current) {
-        if (canvasRef.current) {
-            canvasRef.current.style.display = "none";
-        }
-        return;
+      if (canvasRef.current) {
+        // Hide the canvas if WebGL is not available
+        canvasRef.current.style.display = "none";
+      }
+      return;
     }
 
     let renderer: THREE.WebGLRenderer;
