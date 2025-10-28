@@ -6,13 +6,41 @@ import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+// Helper to check for WebGL support
+const isWebGLAvailable = () => {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+    );
+  } catch (e) {
+    return false;
+  }
+};
+
 export default function Hero() {
   const mountRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current || !canvasRef.current) return;
+    if (!isWebGLAvailable() || !mountRef.current || !canvasRef.current) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasRef.current,
+        alpha: true,
+        antialias: true,
+      });
+    } catch (error) {
+      console.error("Failed to initialize WebGLRenderer:", error);
+      if (canvasRef.current) {
+        canvasRef.current.style.display = "none";
+      }
+      return;
+    }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -23,11 +51,6 @@ export default function Hero() {
     );
     camera.position.z = 5;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      alpha: true,
-      antialias: true,
-    });
     renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setClearColor(0x000000, 0);
@@ -56,8 +79,9 @@ export default function Hero() {
     };
     window.addEventListener("mousemove", handleMouseMove);
 
+    let animationFrameId: number;
     const animate = () => {
-      requestAnimationFrame(animate);
+      animationFrameId = requestAnimationFrame(animate);
       cube.rotation.x += 0.001;
       cube.rotation.y += 0.002;
       camera.position.x += (mouse.x * 2 - camera.position.x) * 0.02;
@@ -86,16 +110,17 @@ export default function Hero() {
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
-      if (mountRef.current) {
-        // mountRef.current.removeChild(renderer.domElement);
-      }
+      cancelAnimationFrame(animationFrameId);
+      renderer.dispose();
+      material.dispose();
+      geometry.dispose();
     };
   }, []);
 
   return (
     <section
       ref={mountRef}
-      className="relative w-full h-[80vh] min-h-[500px] overflow-hidden"
+      className="relative w-full h-[80vh] min-h-[500px] overflow-hidden bg-background"
     >
       <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full" />
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-foreground p-4">
