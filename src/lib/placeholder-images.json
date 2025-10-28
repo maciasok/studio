@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "title": "Abstract Vortex",
+      "description": "A swirling vortex of colors and shapes, representing the chaotic beauty of creation. Built with custom shaders.",
+      "imageUrl": "https://images.unsplash.com/photo-1661510048029-42404e817867?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjB2b3J0ZXh8ZW58MHx8fHwxNzYxNjY0MzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract vortex"
+    },
+    {
+      "id": "project-2",
+      "title": "Geometric Orb",
+      "description": "A complex orb structure with intricate geometric patterns, demonstrating precision modeling.",
+      "imageUrl": "https://images.unsplash.com/photo-1687822212455-3eb910c9f363?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnZW9tZXRyaWMlMjBvcmJ8ZW58MHx8fHwxNzYxNjY0MzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "geometric orb"
+    },
+    {
+      "id": "project-3",
+      "title": "Cybernetic Cityscape",
+      "description": "A sprawling, futuristic city with neon lights and flying vehicles. A detailed environment piece.",
+      "imageUrl": "https://images.unsplash.com/photo-1534270804882-6b5048b1c1fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjeWJlcnB1bmslMjBjaXR5fGVufDB8fHx8MTc2MTYwODEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "project-4",
+      "title": "Crystal Formation",
+      "description": "A realistic rendering of a glowing crystal cluster, focusing on lighting and material properties.",
+      "imageUrl": "https://images.unsplash.com/photo-1755815694375-2930626fc949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnbG93aW5nJTIwY3J5c3RhbHxlbnwwfHx8fDE3NjE1NTA1Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "glowing crystal"
+    },
+    {
+      "id": "project-5",
+      "title": "Organic Sculpture",
+      "description": "A flowing, organic shape that mimics natural forms, created using procedural generation techniques.",
+      "imageUrl": "https://images.unsplash.com/photo-1757190412591-410f16f1e1f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvcmdhbmljJTIwc2N1bHB0dXJlfGVufDB8fHx8MTc2MTY2NDM4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic sculpture"
+    },
+    {
+      "id": "project-6",
+      "title": "Low Poly Island",
+      "description": "A stylized floating island with a charming low-poly aesthetic, perfect for game environments.",
+      "imageUrl": "https://images.unsplash.com/photo-1670488890925-53bf45bc30ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsb3ctcG9seSUyMGlzbGFuZHxlbnwwfHx8fDE3NjE2NjQzODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "low-poly island"
+    }
+  ]
 }
