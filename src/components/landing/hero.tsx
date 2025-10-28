@@ -25,7 +25,12 @@ export default function Hero() {
   const textContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isWebGLAvailable() || !mountRef.current || !canvasRef.current) return;
+    if (!isWebGLAvailable() || !mountRef.current || !canvasRef.current) {
+        if (canvasRef.current) {
+            canvasRef.current.style.display = "none";
+        }
+        return;
+    }
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -110,10 +115,12 @@ export default function Hero() {
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-      renderer.dispose();
-      material.dispose();
-      geometry.dispose();
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      renderer?.dispose();
+      material?.dispose();
+      geometry?.dispose();
     };
   }, []);
 
